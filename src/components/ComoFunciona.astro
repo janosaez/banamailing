@@ -1,0 +1,68 @@
+---
+const steps = [
+  { title: 'Hacemos tu diseño', text: 'Contamos con una amplia variedad de plantillas profesionales para tu campaña de mailing en Perú. Tú eliges la que mejor se adapte a tu negocio, y nosotros nos encargamos del resto.' },
+  { title: 'Te enviamos un test', text: 'Te mandamos una vista previa de tu anuncio para que lo revises y apruebes antes de enviarlo. Nos aseguramos de que tu campaña de correos masivos Perú tenga el mejor impacto visual.' },
+  { title: 'Lo enviamos por correo', text: 'Enviamos tu publicidad a una base de datos segmentada con miles de correos válidos que han demostrado interés en recibir información comercial. Es el corazón de nuestro servicio de correos masivos Perú.' },
+  { title: 'Te preparas para las consultas', text: 'Una vez lanzada la campaña, comenzarás a recibir respuestas de potenciales clientes interesados. Prepárate para atender los leads generados a través de nuestro sistema de mailing efectivo Perú.' },
+];
+
+const offers = [
+  { title: 'Seguimiento y Reporte', text: 'Con tecnología propia, nuestros scripts avanzados realizan el seguimiento de aperturas y clics en los flyers, proporcionando un reporte detallado que indica quiénes interactúan con los correos.' },
+  { title: 'Diseño de Flyer Profesional', text: 'Creamos una pieza publicitaria atractiva y optimizada (HTML + imagen), sin costo adicional para nuestros clientes.' },
+  { title: 'Envío de Correos Masivos con Tecnología Avanzada', text: 'Implementamos PowerMTA y AMS Enterprise, garantizando entrega efectiva en bandeja de entrada, sin bloqueos ni listas negras, gracias a la rotación de IPs y un monitoreo constante de la reputación de los envíos.' },
+];
+---
+<section class="sec-como">
+  <div class="como-inner">
+    <div class="como-intro">
+      <h2 class="como-title">¿Por qué elegir nuestro servicio de <em>correos masivos Perú</em>?</h2>
+      <p>En Perú, el mailing sigue siendo una de las estrategias más efectivas para captar clientes y fidelizar audiencias. En BanaMailing combinamos tecnología, segmentación y creatividad para ofrecer campañas de correos masivos y mailing profesional en Perú, garantizando alta entregabilidad y resultados medibles para cada envío.</p>
+    </div>
+
+    <h2 class="como-title">Cómo funciona</h2>
+    <ol class="como-grid como-steps">
+      {steps.map((s, i) => (
+        <li class="como-card">
+          <span class="como-num">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="como-title">Te ofrecemos</h2>
+    <div class="como-grid como-offers">
+      {offers.map((o) => (
+        <div class="como-card">
+          <h3>{o.title}</h3>
+          <p>{o.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sec-como { background: #fff; border-top: 1px solid var(--border); padding: 5rem 4rem; }
+  .como-inner { max-width: 1180px; margin: 0 auto; }
+  .como-intro { max-width: 760px; margin: 0 auto 4rem; text-align: center; }
+  .como-intro p { color: var(--muted); line-height: 1.7; }
+  .como-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--text); text-align: center; margin-bottom: 1.75rem;
+  }
+  .como-title em { font-style: normal; color: var(--purple); }
+  .como-grid { display: grid; gap: 14px; list-style: none; margin: 0 0 4rem; padding: 0; }
+  .como-grid:last-child { margin-bottom: 0; }
+  .como-steps { grid-template-columns: repeat(4, 1fr); }
+  .como-offers { grid-template-columns: repeat(3, 1fr); }
+  .como-card { background: #F8F7FF; border: 1px solid #EDE9FF; border-radius: 14px; padding: 1.5rem; }
+  .como-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 0.6rem; }
+  .como-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .como-num { display: block; font-size: 1.75rem; font-weight: 900; color: var(--purple); margin-bottom: 0.5rem; }
+
+  @media (max-width: 900px) {
+    .sec-como { padding: 3.5rem 1.5rem; }
+    .como-steps, .como-offers { grid-template-columns: 1fr; }
+  }
+</style>
